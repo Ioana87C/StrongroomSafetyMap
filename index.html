@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2be58c8a11e42873d59db7134a887283 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+<div style="
+position: fixed;
+bottom: 50px;
+left: 50px;
+z-index: 9999;
+font-size: 14px;
+">
+
+<details style="
+background-color: white;
+border: 2px solid grey;
+border-radius: 8px;
+box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+width: 290px;
+overflow: hidden;
+">
+
+<summary style="
+cursor: pointer;
+font-weight: bold;
+padding: 10px;
+background-color: white;
+">
+🛟 Safety Map & Help
+</summary>
+
+<div style="
+padding: 10px;
+background-color: white;
+line-height: 1.5;
+">
+
+<b>Strongroom Safety Map</b><br><br>
+
+<span style="color:red;">●</span> Strongroom<br>
+<span style="color:blue;">●</span> Stations<br>
+<span style="color:black;">●</span> Taxi Points<br>
+<span style="color:green;">●</span> Bus Stops<br>
+<span style="color:darkred;">●</span> Support Services<br>
+
+<hr style="margin:8px 0;">
+
+<b>Tap to call:</b><br>
+<a href="tel:999"><b>999</b></a> — Emergency<br>
+<a href="tel:111"><b>111</b></a> — NHS urgent medical help<br>
+<a href="tel:116123"><b>116 123</b></a> — Samaritans<br>
+<a href="tel:08082000247"><b>0808 2000 247</b></a> — Domestic Abuse Helpline<br>
+<a href="tel:08085002222"><b>0808 500 2222</b></a> — Rape Crisis Support Line<br>
+
+<hr style="margin:8px 0;">
+
+<b>Disclaimer:</b><br>
+999 and NHS 111 operate 24/7.<br>
+Samaritans is free and open 24 hours a day.<br>
+The National Domestic Abuse Helpline is a 24-hour freephone service.<br>
+Rape Crisis runs a 24/7 support line.<br>
+If you are in immediate danger, always call <b><a href="tel:999">999</a></b>.
+
+</div>
+</details>
+</div>
+    
+            <div class="folium-map" id="map_2be58c8a11e42873d59db7134a887283" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2be58c8a11e42873d59db7134a887283 = L.map(
+                "map_2be58c8a11e42873d59db7134a887283",
+                {
+                    center: [51.526025, -0.08012],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 16,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_2be58c8a11e42873d59db7134a887283);
+
+            
+
+        
+    
+            var tile_layer_ff0638f66971ed2532696a17f2daaab9 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ff0638f66971ed2532696a17f2daaab9.addTo(map_2be58c8a11e42873d59db7134a887283);
+        
+    
+            var feature_group_c7ca47ba99be79bd476f1e303de32379 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_b20d705b82515e6a8075d16d6bbaec74 = L.marker(
+                [51.526025, -0.08012],
+                {
+}
+            ).addTo(feature_group_c7ca47ba99be79bd476f1e303de32379);
+        
+    
+            var icon_68986211793cfe6000cbec35c096a015 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_916821ef3ae13a778d9f92163ac1bc6f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_00048f95b7bd1733dd9b46b32c962748 = $(`<div id="html_00048f95b7bd1733dd9b46b32c962748" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px; line-height:1.4; min-width:220px;">           <b>Strongroom Bar & Kitchen (Anchor)</b><br>           <span>120-124 Curtain Road, London EC2A 3SQ</span><br><br>           <a href="https://www.google.com/maps/search/?api=1&query=120-124+Curtain+Road%2C+London+EC2A+3SQ" target="_blank">📍 Open in Google Maps</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.526025,-0.08012&travelmode=walking" target="_blank">🚶 Walk from Strongroom</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.526025,-0.08012&travelmode=transit" target="_blank">🚌 Public transport</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.526025,-0.08012&travelmode=driving" target="_blank">🚕 Drive / taxi</a>         </div>         </div>`)[0];
+                popup_916821ef3ae13a778d9f92163ac1bc6f.setContent(html_00048f95b7bd1733dd9b46b32c962748);
+            
+        
+
+        marker_b20d705b82515e6a8075d16d6bbaec74.bindPopup(popup_916821ef3ae13a778d9f92163ac1bc6f)
+        ;
+
+        
+    
+    
+            marker_b20d705b82515e6a8075d16d6bbaec74.bindTooltip(
+                `<div>
+                     Strongroom Bar & Kitchen (Anchor)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b20d705b82515e6a8075d16d6bbaec74.setIcon(icon_68986211793cfe6000cbec35c096a015);
+            
+    
+            feature_group_c7ca47ba99be79bd476f1e303de32379.addTo(map_2be58c8a11e42873d59db7134a887283);
+        
+    
+            var feature_group_0f6c7dbdc37b37e1f16d3a4e990e796a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_194e312d4450fac7ef69d9bd13d542c6 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_84d91e321bc202c895b08fa256abd972 = L.marker(
+                [51.5256284, -0.0876094],
+                {
+}
+            ).addTo(marker_cluster_194e312d4450fac7ef69d9bd13d542c6);
+        
+    
+            var icon_2cc70d02b69b6368038cc2a164185438 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "train",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_681797ed008c02a24d61dc307f3a782a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8aefdb36e475abb47e715b187ed05752 = $(`<div id="html_8aefdb36e475abb47e715b187ed05752" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px; line-height:1.4; min-width:220px;">           <b>Old Street Station</b><br>           <span></span><br><br>           <a href="https://www.google.com/maps/search/?api=1&query=Old+Street+Station" target="_blank">📍 Open in Google Maps</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5256284,-0.0876094&travelmode=walking" target="_blank">🚶 Walk from Strongroom</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5256284,-0.0876094&travelmode=transit" target="_blank">🚌 Public transport</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5256284,-0.0876094&travelmode=driving" target="_blank">🚕 Drive / taxi</a>         </div>         </div>`)[0];
+                popup_681797ed008c02a24d61dc307f3a782a.setContent(html_8aefdb36e475abb47e715b187ed05752);
+            
+        
+
+        marker_84d91e321bc202c895b08fa256abd972.bindPopup(popup_681797ed008c02a24d61dc307f3a782a)
+        ;
+
+        
+    
+    
+            marker_84d91e321bc202c895b08fa256abd972.bindTooltip(
+                `<div>
+                     Old Street Station
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_84d91e321bc202c895b08fa256abd972.setIcon(icon_2cc70d02b69b6368038cc2a164185438);
+            
+    
+            var marker_c59e1395fe46be968da68f7f1e676fbd = L.marker(
+                [51.5185403, -0.082497],
+                {
+}
+            ).addTo(marker_cluster_194e312d4450fac7ef69d9bd13d542c6);
+        
+    
+            var icon_3d8d83e9e54ac566d62c5701444f942f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "train",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0d1487284ad8590bf047a2e2645d29c0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8c46a13814ed243fbdce5344fa13e389 = $(`<div id="html_8c46a13814ed243fbdce5344fa13e389" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px; line-height:1.4; min-width:220px;">           <b>Liverpool Street Station</b><br>           <span></span><br><br>           <a href="https://www.google.com/maps/search/?api=1&query=Liverpool+Street+Station" target="_blank">📍 Open in Google Maps</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5185403,-0.082497&travelmode=walking" target="_blank">🚶 Walk from Strongroom</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5185403,-0.082497&travelmode=transit" target="_blank">🚌 Public transport</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5185403,-0.082497&travelmode=driving" target="_blank">🚕 Drive / taxi</a>         </div>         </div>`)[0];
+                popup_0d1487284ad8590bf047a2e2645d29c0.setContent(html_8c46a13814ed243fbdce5344fa13e389);
+            
+        
+
+        marker_c59e1395fe46be968da68f7f1e676fbd.bindPopup(popup_0d1487284ad8590bf047a2e2645d29c0)
+        ;
+
+        
+    
+    
+            marker_c59e1395fe46be968da68f7f1e676fbd.bindTooltip(
+                `<div>
+                     Liverpool Street Station
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c59e1395fe46be968da68f7f1e676fbd.setIcon(icon_3d8d83e9e54ac566d62c5701444f942f);
+            
+    
+            var marker_4fb802c2e71a2d1e21bfd99f42bf45d9 = L.marker(
+                [51.5209248, -0.0751922],
+                {
+}
+            ).addTo(marker_cluster_194e312d4450fac7ef69d9bd13d542c6);
+        
+    
+            var icon_4c16df4f0c62c63cc94456c6a93895ae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "train",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f3e1fe723c21898fde83d0069f4774e4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3cb031f82c6abd3827b83415d22a7761 = $(`<div id="html_3cb031f82c6abd3827b83415d22a7761" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px; line-height:1.4; min-width:220px;">           <b>Shoreditch High Street Station</b><br>           <span></span><br><br>           <a href="https://www.google.com/maps/search/?api=1&query=Shoreditch+High+Street+Station" target="_blank">📍 Open in Google Maps</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5209248,-0.0751922&travelmode=walking" target="_blank">🚶 Walk from Strongroom</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5209248,-0.0751922&travelmode=transit" target="_blank">🚌 Public transport</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5209248,-0.0751922&travelmode=driving" target="_blank">🚕 Drive / taxi</a>         </div>         </div>`)[0];
+                popup_f3e1fe723c21898fde83d0069f4774e4.setContent(html_3cb031f82c6abd3827b83415d22a7761);
+            
+        
+
+        marker_4fb802c2e71a2d1e21bfd99f42bf45d9.bindPopup(popup_f3e1fe723c21898fde83d0069f4774e4)
+        ;
+
+        
+    
+    
+            marker_4fb802c2e71a2d1e21bfd99f42bf45d9.bindTooltip(
+                `<div>
+                     Shoreditch High Street Station
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4fb802c2e71a2d1e21bfd99f42bf45d9.setIcon(icon_4c16df4f0c62c63cc94456c6a93895ae);
+            
+    
+            marker_cluster_194e312d4450fac7ef69d9bd13d542c6.addTo(feature_group_0f6c7dbdc37b37e1f16d3a4e990e796a);
+        
+    
+            feature_group_0f6c7dbdc37b37e1f16d3a4e990e796a.addTo(map_2be58c8a11e42873d59db7134a887283);
+        
+    
+            var feature_group_08b28ca543d6e6dc45f7ab5eeea1a577 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_df412aa54e27b432a9623cf65baec06b = L.marker(
+                [51.5186, -0.0829],
+                {
+}
+            ).addTo(feature_group_08b28ca543d6e6dc45f7ab5eeea1a577);
+        
+    
+            var icon_2c474305b6f4262a9bd6c80bf0bd575d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "taxi",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ac58a5885fff8fc617ec1cbc5e9268f0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_512eb4372dd02fc1d8f8d26690f9a69b = $(`<div id="html_512eb4372dd02fc1d8f8d26690f9a69b" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px; line-height:1.4; min-width:220px;">           <b>Taxi Rank (Liverpool Street)</b><br>           <span></span><br><br>           <a href="https://www.google.com/maps/search/?api=1&query=Taxi+Rank+%28Liverpool+Street%29" target="_blank">📍 Open in Google Maps</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5186,-0.0829&travelmode=walking" target="_blank">🚶 Walk from Strongroom</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5186,-0.0829&travelmode=transit" target="_blank">🚌 Public transport</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5186,-0.0829&travelmode=driving" target="_blank">🚕 Drive / taxi</a>         </div>         </div>`)[0];
+                popup_ac58a5885fff8fc617ec1cbc5e9268f0.setContent(html_512eb4372dd02fc1d8f8d26690f9a69b);
+            
+        
+
+        marker_df412aa54e27b432a9623cf65baec06b.bindPopup(popup_ac58a5885fff8fc617ec1cbc5e9268f0)
+        ;
+
+        
+    
+    
+            marker_df412aa54e27b432a9623cf65baec06b.bindTooltip(
+                `<div>
+                     Taxi Rank (Liverpool Street)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_df412aa54e27b432a9623cf65baec06b.setIcon(icon_2c474305b6f4262a9bd6c80bf0bd575d);
+            
+    
+            var marker_2b47587a9289af82df09db76e6527197 = L.marker(
+                [51.5257, -0.0878],
+                {
+}
+            ).addTo(feature_group_08b28ca543d6e6dc45f7ab5eeea1a577);
+        
+    
+            var icon_5a12e3fc59a31c60124b936d332921d9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "taxi",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dec821da61c8f915362d392d6737c8f0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6b6e058b9fbc1b10010d33c9e33e0876 = $(`<div id="html_6b6e058b9fbc1b10010d33c9e33e0876" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px; line-height:1.4; min-width:220px;">           <b>Taxi Rank (Old Street)</b><br>           <span></span><br><br>           <a href="https://www.google.com/maps/search/?api=1&query=Taxi+Rank+%28Old+Street%29" target="_blank">📍 Open in Google Maps</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5257,-0.0878&travelmode=walking" target="_blank">🚶 Walk from Strongroom</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5257,-0.0878&travelmode=transit" target="_blank">🚌 Public transport</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5257,-0.0878&travelmode=driving" target="_blank">🚕 Drive / taxi</a>         </div>         </div>`)[0];
+                popup_dec821da61c8f915362d392d6737c8f0.setContent(html_6b6e058b9fbc1b10010d33c9e33e0876);
+            
+        
+
+        marker_2b47587a9289af82df09db76e6527197.bindPopup(popup_dec821da61c8f915362d392d6737c8f0)
+        ;
+
+        
+    
+    
+            marker_2b47587a9289af82df09db76e6527197.bindTooltip(
+                `<div>
+                     Taxi Rank (Old Street)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2b47587a9289af82df09db76e6527197.setIcon(icon_5a12e3fc59a31c60124b936d332921d9);
+            
+    
+            feature_group_08b28ca543d6e6dc45f7ab5eeea1a577.addTo(map_2be58c8a11e42873d59db7134a887283);
+        
+    
+            var feature_group_08c555c043e052192b9aa94b8d4854c5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_385265f2097fe6727e5b66f7dd34d1d6 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_622b2d413df422f8d92329a848135fdb = L.marker(
+                [51.5255117, -0.0893661],
+                {
+}
+            ).addTo(marker_cluster_385265f2097fe6727e5b66f7dd34d1d6);
+        
+    
+            var icon_23f051cb66bda2a465f02c99d928da6c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "bus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e624f5939d0b456476fc247becb70d99 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7c2b15d373c395d2f3597ad25eae4044 = $(`<div id="html_7c2b15d373c395d2f3597ad25eae4044" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px; line-height:1.4; min-width:220px;">           <b>Bus Stop (Old Street Station)</b><br>           <span></span><br><br>           <a href="https://www.google.com/maps/search/?api=1&query=Bus+Stop+%28Old+Street+Station%29" target="_blank">📍 Open in Google Maps</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5255117,-0.0893661&travelmode=walking" target="_blank">🚶 Walk from Strongroom</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5255117,-0.0893661&travelmode=transit" target="_blank">🚌 Public transport</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5255117,-0.0893661&travelmode=driving" target="_blank">🚕 Drive / taxi</a>         </div>         </div>`)[0];
+                popup_e624f5939d0b456476fc247becb70d99.setContent(html_7c2b15d373c395d2f3597ad25eae4044);
+            
+        
+
+        marker_622b2d413df422f8d92329a848135fdb.bindPopup(popup_e624f5939d0b456476fc247becb70d99)
+        ;
+
+        
+    
+    
+            marker_622b2d413df422f8d92329a848135fdb.bindTooltip(
+                `<div>
+                     Bus Stop (Old Street Station)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_622b2d413df422f8d92329a848135fdb.setIcon(icon_23f051cb66bda2a465f02c99d928da6c);
+            
+    
+            var marker_75ea5e40fe056b0c447c02f40f6dca03 = L.marker(
+                [51.5209248, -0.0751922],
+                {
+}
+            ).addTo(marker_cluster_385265f2097fe6727e5b66f7dd34d1d6);
+        
+    
+            var icon_628f4df238292e6346bdbbbfcdeccf8f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "bus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7e5187b9da6bb610bc50f6fd39d68cfb = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1f3c23cf448e7fc72f76cf122a386c6d = $(`<div id="html_1f3c23cf448e7fc72f76cf122a386c6d" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px; line-height:1.4; min-width:220px;">           <b>Bus Stop (Shoreditch High Street)</b><br>           <span></span><br><br>           <a href="https://www.google.com/maps/search/?api=1&query=Bus+Stop+%28Shoreditch+High+Street%29" target="_blank">📍 Open in Google Maps</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5209248,-0.0751922&travelmode=walking" target="_blank">🚶 Walk from Strongroom</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5209248,-0.0751922&travelmode=transit" target="_blank">🚌 Public transport</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5209248,-0.0751922&travelmode=driving" target="_blank">🚕 Drive / taxi</a>         </div>         </div>`)[0];
+                popup_7e5187b9da6bb610bc50f6fd39d68cfb.setContent(html_1f3c23cf448e7fc72f76cf122a386c6d);
+            
+        
+
+        marker_75ea5e40fe056b0c447c02f40f6dca03.bindPopup(popup_7e5187b9da6bb610bc50f6fd39d68cfb)
+        ;
+
+        
+    
+    
+            marker_75ea5e40fe056b0c447c02f40f6dca03.bindTooltip(
+                `<div>
+                     Bus Stop (Shoreditch High Street)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_75ea5e40fe056b0c447c02f40f6dca03.setIcon(icon_628f4df238292e6346bdbbbfcdeccf8f);
+            
+    
+            marker_cluster_385265f2097fe6727e5b66f7dd34d1d6.addTo(feature_group_08c555c043e052192b9aa94b8d4854c5);
+        
+    
+            feature_group_08c555c043e052192b9aa94b8d4854c5.addTo(map_2be58c8a11e42873d59db7134a887283);
+        
+    
+            var feature_group_673a052bb967e93a6e050bed57725dfd = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_cf0879cdbb701bda1d10fa58987fb2da = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_e89f7e0af67aada8d1674b042c1685c4 = L.marker(
+                [51.5248, -0.0718],
+                {
+}
+            ).addTo(marker_cluster_cf0879cdbb701bda1d10fa58987fb2da);
+        
+    
+            var icon_8f04eafe38fae293f9bf8640adb62bc7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "plus-square",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c70033885a7be33b9d1e1fb727afcfda = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e066821cae61223ec879389cb53ae7ac = $(`<div id="html_e066821cae61223ec879389cb53ae7ac" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px; line-height:1.4; min-width:220px;">           <b>Shoreditch Police Station</b><br>           <span>12-14 Bethnal Green Road, London E1 6GY</span><br><br>           <a href="https://www.google.com/maps/search/?api=1&query=12-14+Bethnal+Green+Road%2C+London+E1+6GY" target="_blank">📍 Open in Google Maps</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5248,-0.0718&travelmode=walking" target="_blank">🚶 Walk from Strongroom</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5248,-0.0718&travelmode=transit" target="_blank">🚌 Public transport</a><br>           <a href="https://www.google.com/maps/dir/?api=1&origin=51.526025,-0.08012&destination=51.5248,-0.0718&travelmode=driving" target="_blank">🚕 Drive / taxi</a>         </div>         </div>`)[0];
+                popup_c70033885a7be33b9d1e1fb727afcfda.setContent(html_e066821cae61223ec879389cb53ae7ac);
+            
+        
+
+        marker_e89f7e0af67aada8d1674b042c1685c4.bindPopup(popup_c70033885a7be33b9d1e1fb727afcfda)
+        ;
+
+        
+    
+    
+            marker_e89f7e0af67aada8d1674b042c1685c4.bindTooltip(
+                `<div>
+                     Shoreditch Police Station
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e89f7e0af67aada8d1674b042c1685c4.setIcon(icon_8f04eafe38fae293f9bf8640adb62bc7);
+            
+    
+            marker_cluster_cf0879cdbb701bda1d10fa58987fb2da.addTo(feature_group_673a052bb967e93a6e050bed57725dfd);
+        
+    
+            feature_group_673a052bb967e93a6e050bed57725dfd.addTo(map_2be58c8a11e42873d59db7134a887283);
+        
+    
+            var layer_control_32bb883dbc68506ea1a798412effc72f_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_ff0638f66971ed2532696a17f2daaab9,
+                },
+                overlays :  {
+                    "Strongroom" : feature_group_c7ca47ba99be79bd476f1e303de32379,
+                    "Stations" : feature_group_0f6c7dbdc37b37e1f16d3a4e990e796a,
+                    "Taxi" : feature_group_08b28ca543d6e6dc45f7ab5eeea1a577,
+                    "Bus stops" : feature_group_08c555c043e052192b9aa94b8d4854c5,
+                    "Support sites" : feature_group_673a052bb967e93a6e050bed57725dfd,
+                },
+            };
+            let layer_control_32bb883dbc68506ea1a798412effc72f = L.control.layers(
+                layer_control_32bb883dbc68506ea1a798412effc72f_layers.base_layers,
+                layer_control_32bb883dbc68506ea1a798412effc72f_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_2be58c8a11e42873d59db7134a887283);
+
+        
+    
+            map_2be58c8a11e42873d59db7134a887283.fitBounds(
+                [[51.526025, -0.08012], [51.5256284, -0.0876094], [51.5185403, -0.082497], [51.5209248, -0.0751922], [51.5186, -0.0829], [51.5257, -0.0878], [51.5255117, -0.0893661], [51.5209248, -0.0751922], [51.5248, -0.0718], [51.5192, -0.0596], [51.5177, -0.1074]],
+                {"padding": [30, 30]}
+            );
+        
+    
+            tile_layer_ff0638f66971ed2532696a17f2daaab9.addTo(map_2be58c8a11e42873d59db7134a887283);
+        
+    
+                marker_b20d705b82515e6a8075d16d6bbaec74.setIcon(icon_68986211793cfe6000cbec35c096a015);
+            
+    
+            feature_group_c7ca47ba99be79bd476f1e303de32379.addTo(map_2be58c8a11e42873d59db7134a887283);
+        
+    
+                marker_84d91e321bc202c895b08fa256abd972.setIcon(icon_2cc70d02b69b6368038cc2a164185438);
+            
+    
+                marker_c59e1395fe46be968da68f7f1e676fbd.setIcon(icon_3d8d83e9e54ac566d62c5701444f942f);
+            
+    
+                marker_4fb802c2e71a2d1e21bfd99f42bf45d9.setIcon(icon_4c16df4f0c62c63cc94456c6a93895ae);
+            
+    
+            marker_cluster_194e312d4450fac7ef69d9bd13d542c6.addTo(feature_group_0f6c7dbdc37b37e1f16d3a4e990e796a);
+        
+    
+            feature_group_0f6c7dbdc37b37e1f16d3a4e990e796a.addTo(map_2be58c8a11e42873d59db7134a887283);
+        
+    
+                marker_df412aa54e27b432a9623cf65baec06b.setIcon(icon_2c474305b6f4262a9bd6c80bf0bd575d);
+            
+    
+                marker_2b47587a9289af82df09db76e6527197.setIcon(icon_5a12e3fc59a31c60124b936d332921d9);
+            
+    
+            feature_group_08b28ca543d6e6dc45f7ab5eeea1a577.addTo(map_2be58c8a11e42873d59db7134a887283);
+        
+    
+                marker_622b2d413df422f8d92329a848135fdb.setIcon(icon_23f051cb66bda2a465f02c99d928da6c);
+            
+    
+                marker_75ea5e40fe056b0c447c02f40f6dca03.setIcon(icon_628f4df238292e6346bdbbbfcdeccf8f);
+            
+    
+            marker_cluster_385265f2097fe6727e5b66f7dd34d1d6.addTo(feature_group_08c555c043e052192b9aa94b8d4854c5);
+        
+    
+            feature_group_08c555c043e052192b9aa94b8d4854c5.addTo(map_2be58c8a11e42873d59db7134a887283);
+        
+    
+                marker_e89f7e0af67aada8d1674b042c1685c4.setIcon(icon_8f04eafe38fae293f9bf8640adb62bc7);
+            
+    
+            marker_cluster_cf0879cdbb701bda1d10fa58987fb2da.addTo(feature_group_673a052bb967e93a6e050bed57725dfd);
+        
+    
+            feature_group_673a052bb967e93a6e050bed57725dfd.addTo(map_2be58c8a11e42873d59db7134a887283);
+        
+</script>
+</html>
